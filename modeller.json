@@ -1,0 +1,32 @@
+{
+  "aciklama": "Her model kendi sanal ortamında, yalnızca 127.0.0.1 üzerinde ve anahtarla çalışan bir /v1/systemone sunucusu olarak açılır. Anahtarlar .env dosyasındadır.",
+  "modeller": [
+    {
+      "ad": "sans",
+      "gorunen_ad": "Şans (rastgele)",
+      "tur": "dahili"
+    },
+    {
+      "ad": "von",
+      "gorunen_ad": "Von 1.3 · 395M",
+      "url": "http://127.0.0.1:8101/v1/systemone",
+      "anahtar_degiskeni": "VON_API_KEY",
+      "model": "von-1.3.0"
+    },
+    {
+      "ad": "laya-cok-dilli",
+      "gorunen_ad": "Laya çok dilli · 322M",
+      "url": "http://127.0.0.1:8102/v1/systemone",
+      "anahtar_degiskeni": "LAYA_API_KEY",
+      "model": "multilingual",
+      "durum_anahtari": "document"
+    },
+    {
+      "ad": "kev-0.8b",
+      "gorunen_ad": "Kev · 0.8B",
+      "url": "http://127.0.0.1:8103/v1/systemone",
+      "anahtar_degiskeni": "KEV_API_KEY",
+      "model": "kev-latest"
+    }
+  ]
+}

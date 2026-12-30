@@ -1,0 +1,16 @@
+# gizli anahtarlar
+.env
+.env.*
+!.env.example
+
+# model ortamları ve indirilen kaynaklar
+ortamlar/
+kaynaklar/
+
+# python
+__pycache__/
+*.pyc
+*.jsonl.tmp
+
+# claude uygulamasının önizleme ayarı
+.claude/

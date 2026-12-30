@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>türkçe karar testi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="gorseller.css">
+  <link rel="stylesheet" href="sayfa.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i></i></div>
+
+  <nav class="glass nav" aria-label="bölümler">
+    <a href="#sonuclar" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>sonuçlar</a>
+    <a href="#olgular">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>olgular</a>
+    <a href="#sorular">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-6l-4 3.5V17H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>sorular</a>
+    <a href="#yontem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 01-.5.5h-10A.5.5 0 017 20z"/><path d="M14 3.5V8h4M10 12.5h5M10 16h5"/></svg>yöntem</a>
+  </nav>
+
+  <main class="screen stack">
+    <header class="head enter">
+      <div class="row"><p class="t-label" id="kunye"></p><span class="badge" id="model-sayisi"></span></div>
+      <h1 class="t-title">türkçe karar testi</h1>
+      <p class="t-body">açık kaynak karar modelleri aynı soruyu türkçe ve ingilizce görünce ne kadar farklı cevaplıyor?</p>
+    </header>
+
+    <section id="sonuclar" class="bolum stack">
+      <div class="mesh enter" style="--i:1" id="kapak"></div>
+      <div class="izgara">
+        <article class="glass card stack enter" style="--i:2">
+          <div class="row">
+            <h2 class="t-card">doğruluk</h2>
+            <div class="picks dar" role="group" aria-label="görünüm">
+              <button class="pick" type="button" aria-pressed="true" data-gorunum="grafik">grafik</button>
+              <button class="pick" type="button" aria-pressed="false" data-gorunum="tablo">tablo</button>
+            </div>
+          </div>
+          <ul class="gosterge" aria-label="gösterge">
+            <li><i class="ornek tr"></i>türkçe</li>
+            <li><i class="ornek en"></i>ingilizce</li>
+            <li><i class="ornek karma"></i>türkçe metin, ingilizce soru</li>
+            <li id="sans-gosterge" hidden><i class="ornek sans"></i><span></span></li>
+          </ul>
+          <div id="dogruluk"></div>
+        </article>
+        <div class="stack">
+          <article class="glass card stack enter" style="--i:3">
+            <h2 class="t-card">soruyu ingilizce yazınca</h2>
+            <p class="t-small">metin türkçe kalıyor, yalnız soru ve seçenekler ingilizce.</p>
+            <div class="rows" id="kazanc"></div>
+          </article>
+          <article class="glass card stack enter" style="--i:4">
+            <h2 class="t-card">hız</h2>
+            <p class="t-small">bir metnin bütün soruları, işlemcide, ortanca süre.</p>
+            <div class="rows" id="hiz"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="olgular" class="bolum stack">
+      <div class="row">
+        <h2 class="t-section">en çok nerede kaybediyor</h2>
+      </div>
+      <p class="t-small soluk">en güvenilir kayıp üstte. az sorulu olgularda fark kesin değil, üstüne gelince aralığı görünür.</p>
+      <div class="picks" role="group" aria-label="model" id="olgu-model"></div>
+      <article class="glass card stack">
+        <ul class="gosterge" aria-label="gösterge">
+          <li><i class="ornek tr"></i>türkçe doğruluk</li>
+          <li><i class="ornek cizgi"></i>aynı soruların ingilizcesi</li>
+        </ul>
+        <div class="rows" id="olgu-listesi"></div>
+        <button class="btn btn-ghost btn-sm" type="button" id="olgu-tumu" hidden></button>
+      </article>
+    </section>
+
+    <section id="sorular" class="bolum stack">
+      <h2 class="t-section">sorular</h2>
+      <div class="filtreler">
+        <div class="picks" role="group" aria-label="koşul" id="soru-kosul"></div>
+        <div class="picks" role="group" aria-label="süzgeç" id="soru-suzgec"></div>
+      </div>
+      <article class="glass card">
+        <div class="rows" id="soru-listesi"></div>
+        <button class="btn btn-ghost btn-sm" type="button" id="soru-tumu" hidden></button>
+      </article>
+    </section>
+
+    <section id="yontem" class="bolum stack">
+      <h2 class="t-section">yöntem</h2>
+      <article class="solid-kart card rows" id="yontem-listesi"></article>
+    </section>
+  </main>
+
+  <script type="application/json" id="veri">{{VERI}}</script>
+  <script src="sayfa.js"></script>
+</body>
+</html>
